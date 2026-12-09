@@ -22,7 +22,7 @@
   <main>
     <header class="topbar"><span>Workspace <span class="slash">/</span> <strong id="breadcrumb">Chamados</strong></span><span class="connection" id="connection"><i></i> Conectando ao banco</span></header>
     <section class="page">
-      <div class="page-heading"><div><p class="eyebrow">CENTRAL DE SUPORTE</p><h1 id="page-title">Todo atendimento,<br>um passo à frente.</h1><p class="subtitle" id="page-subtitle">Organize chamados e transforme soluções em conhecimento.</p></div><button class="primary new-ticket" id="new-ticket"><span aria-hidden="true">+</span> Novo chamado</button></div>
+      <div class="page-heading"><div><p class="eyebrow">CENTRAL DE SUPORTE <span aria-hidden="true">·</span> VISÃO GERAL</p><h1 id="page-title">Todo atendimento,<br>um passo à frente.</h1><p class="subtitle" id="page-subtitle">Organize chamados e transforme soluções em conhecimento.</p></div><button class="primary new-ticket" id="new-ticket"><span aria-hidden="true">+</span> Novo chamado</button></div>
 
       <div id="notice" class="notice" role="status" hidden></div>
       <div id="global-error" class="error-box" role="alert" hidden></div>
@@ -41,7 +41,7 @@
           <label class="sr-only" for="status-filter">Situação</label><select name="status" id="status-filter"><option value="">Todas as situações</option><option value="ABERTO">Em aberto</option><option value="RESOLVIDO">Resolvidos</option></select>
           <button class="secondary" type="submit">Buscar</button>
         </form>
-        <div class="table-wrap"><table><thead><tr><th>CHAMADO</th><th>CATEGORIA</th><th>AUTOR</th><th>SITUAÇÃO</th><th>CRIADO EM</th><th><span class="sr-only">Detalhes</span></th></tr></thead><tbody id="tickets"></tbody></table></div>
+        <div class="table-wrap"><table aria-label="Lista de chamados"><thead><tr><th>CHAMADO</th><th>CATEGORIA</th><th>AUTOR</th><th>SITUAÇÃO</th><th>CRIADO EM</th><th><span class="sr-only">Detalhes</span></th></tr></thead><tbody id="tickets"></tbody></table></div>
         <div class="empty" id="empty" hidden><span>⌕</span><h3>Nenhum chamado encontrado</h3><p>Tente outro termo ou ajuste os filtros.</p><button class="secondary" id="clear-filters">Limpar filtros</button></div>
         <footer class="pagination"><span id="results" aria-live="polite">Carregando chamados…</span><div><button id="previous" class="page-button" aria-label="Página anterior">←</button><span id="page-number">1 / 1</span><button id="next" class="page-button" aria-label="Próxima página">→</button></div></footer>
       </section>
