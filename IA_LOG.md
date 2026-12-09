@@ -44,3 +44,77 @@ A IA implementou uma interface local em HTML, CSS e JavaScript, com painel, filt
 A IA verificou a criação e a reversão pela interface no navegador. Testou também a API com o PostgreSQL da cópia helpdesk-lucas, incluindo campos inválidos, referências inexistentes, busca, resolução, duas tentativas simultâneas e operações pelo terminal. A transação usa espera de até dez segundos para acomodar concorrência no ambiente local.
 
 O chamado fictício 5002, “VPN • validação da interface”, foi criado durante a verificação visual e resolvido com dois eventos. Os registros temporários dos testes automatizados foram removidos ao final dos testes. A dupla deve ensaiar o roteiro visual documentado no README e compreender as regras compartilhadas antes de apresentar.
+
+
+
+PROMPTS USADOS NAS MELHORIAS
+
+Identificamos que o projeto poderia receber melhorias na parte visual, e, ganhar uma função de classificação de chamados. Abaixo estão os prompts utilizados para as alterações:
+
+# Prompt 01 — Refinamento da interface do Helpdesk
+
+## Objetivo
+
+Melhorar a apresentação visual e a usabilidade da interface web existente do Helpdesk, deixando-a mais moderna, consistente e responsiva, sem alterar as regras de negócio nem quebrar as funcionalidades atuais.
+
+## Contexto técnico do projeto
+
+- Frontend: HTML, CSS e JavaScript puro.
+- Arquivos principais: `public/index.html`, `public/style.css` e `public/app.js`.
+- Backend: Node.js com servidor HTTP nativo em `src/server.js`.
+- Banco: PostgreSQL com Prisma.
+- A interface já possui sidebar, barra superior, cards de indicadores, filtros, tabela paginada, formulários em dialogs, detalhes do chamado, histórico e base de soluções.
+- O visual atual usa uma paleta verde e já possui uma identidade própria. Evolua essa identidade em vez de substituir tudo por um template genérico.
+
+## Instruções
+
+1. Antes de editar, leia integralmente `public/index.html`, `public/style.css` e `public/app.js`.
+2. Preserve todos os IDs, nomes de campos, atributos `data-*`, formulários, rotas `/api/...` e comportamentos utilizados pelo JavaScript. Não renomeie elementos que são acessados pelo `getElementById`, seletores CSS ou listeners.
+3. Não altere `prisma/schema.prisma`, migrações, `src/server.js`, `src/chamados.js` ou qualquer regra de negócio nesta tarefa.
+4. Não remova funcionalidades existentes: abertura de chamado, filtros, paginação, atualização, base de soluções, detalhes, histórico, resolução e simulação de falha da transação devem continuar funcionando.
+5. Não adicione frameworks, bibliotecas ou dependências. Trabalhe com HTML, CSS e JavaScript nativos.
+6. Faça alterações proporcionais. Evite reescrever todo o frontend se ajustes localizados forem suficientes.
+
+## Melhorias visuais desejadas
+
+- Refinar a hierarquia visual da página: títulos, subtítulos, espaçamentos, alinhamentos e largura do conteúdo.
+- Melhorar os cards de indicadores, com números mais destacados, rótulos legíveis e ícones/elementos visuais consistentes. Manter os valores dinâmicos já carregados pela API.
+- Aprimorar a tabela de chamados: cabeçalho mais claro, linhas com bom espaçamento, hover discreto, títulos longos tratados sem quebrar o layout e ações fáceis de identificar.
+- Padronizar botões primários, secundários, botões de fechar, filtros, campos e estados de foco.
+- Melhorar visualmente os estados de chamado aberto e resolvido, mantendo contraste suficiente e sem depender apenas da cor.
+- Refinar os dialogs de abertura e detalhes: espaçamento, organização dos campos, títulos e botões.
+- Dar mais destaque à conexão com o PostgreSQL e às mensagens de sucesso/erro, sem torná-las excessivamente chamativas.
+- Manter a identidade verde atual, usando uma paleta coerente, fundo neutro e contraste adequado.
+
+## Responsividade obrigatória
+
+- Em telas largas, preservar a sidebar lateral e o conteúdo principal.
+- Em tablets, reduzir espaçamentos e adaptar a largura dos elementos sem sobreposição.
+- Em celulares, transformar a navegação lateral em uma navegação compacta utilizável; se for necessário criar um botão de menu, implemente sua interação em `public/app.js` sem interferir nos listeners existentes.
+- A tabela deve continuar utilizável em telas estreitas, podendo usar rolagem horizontal dentro do contêiner, sem estourar a largura da página.
+- Os formulários e dialogs devem caber na tela, inclusive em celulares, com botões acessíveis.
+
+## Acessibilidade e qualidade
+
+- Preservar os rótulos dos campos e os atributos ARIA existentes.
+- Garantir foco visível ao navegar pelo teclado.
+- Não remover estados `:focus-visible`.
+- Usar tamanhos de fonte legíveis e contraste adequado.
+- Evitar animações excessivas; se houver transições, que sejam discretas.
+
+## Validação antes de concluir
+
+Verifique o código e informe explicitamente:
+
+1. Quais arquivos foram alterados e por quê.
+2. Se todos os IDs e nomes de campos usados pelo JavaScript foram preservados.
+3. Se a interface continua carregando os indicadores e a lista pela API.
+4. Se continuam funcionando: abrir chamado, filtrar, paginar, abrir detalhes, consultar histórico, resolver chamado e simular falha da transação.
+5. Como testar a responsividade em desktop, tablet e celular.
+6. Se foi necessário alterar JavaScript, explique exatamente o motivo.
+
+Não declare testes como realizados se não tiver executado esses testes. Se não conseguir executar o projeto por falta de banco ou ambiente, informe a limitação e forneça os passos para validação manual.
+
+## Resultado esperado
+
+Entregar uma interface visualmente mais refinada e responsiva, mantendo a identidade atual e todas as funcionalidades existentes. Não implementar prioridades nesta etapa; isso será uma tarefa separada.
