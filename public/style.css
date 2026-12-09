@@ -411,3 +411,21 @@ textarea { resize: vertical; line-height: 1.65; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Prioridade dos chamados */
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.priority-low { background: #eef2f0; color: #46554e; border-color: #d3dcd7; }
+.priority-medium { background: #e8f1fb; color: #1d4f8a; border-color: #c3d8f0; }
+.priority-high { background: #fff1dc; color: #8a4b00; border-color: #f2d3a0; }
+.priority-critical { background: #fde8e8; color: #9b1c1c; border-color: #f4bcbc; }

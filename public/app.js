@@ -10,6 +10,19 @@ const statusHtml = status => status === 'ABERTO'
   ? '<span class="status status-open">◷ Em aberto</span>'
   : '<span class="status status-done">✓ Resolvido</span>';
 
+// Cada prioridade tem ícone e texto, para não depender só da cor.
+const prioridades = {
+  BAIXA: ['low', '▼', 'Baixa'],
+  MEDIA: ['medium', '◆', 'Média'],
+  ALTA: ['high', '▲', 'Alta'],
+  CRITICA: ['critical', '‼', 'Crítica']
+};
+const rotuloPrioridade = valor => (prioridades[valor] || prioridades.MEDIA)[2];
+const prioridadeHtml = valor => {
+  const [classe, icone, rotulo] = prioridades[valor] || prioridades.MEDIA;
+  return '<span class="priority priority-' + classe + '">' + icone + ' ' + rotulo + '</span>';
+};
+
 async function api(url, options = {}) {
   const response = await fetch(url, options);
   const body = await response.json();
@@ -67,6 +80,7 @@ async function carregarLista() {
     '<td><span class="person"><span class="person-icon">' + escapeHtml(chamado.autor.nome.slice(0, 1)) +
     '</span>' + escapeHtml(chamado.autor.nome) + '</span></td>' +
     '<td>' + statusHtml(chamado.status) + '</td>' +
+    '<td>' + prioridadeHtml(chamado.prioridade) + '</td>' +
     '<td class="date">' + data(chamado.criadoEm) + '</td>' +
     '<td><button class="arrow-button" data-ticket="' + chamado.id + '" aria-label="Abrir chamado ' + chamado.id + '">↗</button></td></tr>'
   ).join('');
@@ -117,7 +131,8 @@ function renderDetalhes(chamado, rollback = false) {
     : '';
   $('detail-content').innerHTML = rollbackHtml +
     '<h2 class="detail-title">' + escapeHtml(chamado.titulo) + '</h2>' +
-    '<div class="detail-meta">' + statusHtml(chamado.status) + '<span class="category-pill">' +
+    '<div class="detail-meta">' + statusHtml(chamado.status) + prioridadeHtml(chamado.prioridade) +
+    '<span class="category-pill">' +
     escapeHtml(chamado.categoria.nome) + '</span><span>Aberto por ' + escapeHtml(chamado.autor.nome) +
     '</span><span>' + horario(chamado.criadoEm) + '</span></div>' +
     '<section class="detail-section"><h3>Descrição do problema</h3><p>' + escapeHtml(chamado.descricao) +
@@ -187,7 +202,7 @@ $('filters').addEventListener('submit', event => {
   state.pagina = 1;
   atualizar();
 });
-for (const id of ['category-filter', 'status-filter']) {
+for (const id of ['category-filter', 'status-filter', 'priority-filter', 'order-filter']) {
   $(id).addEventListener('change', () => { state.pagina = 1; atualizar(); });
 }
 $('refresh').addEventListener('click', atualizar);
@@ -220,7 +235,8 @@ $('create-form').addEventListener('submit', async event => {
       body: JSON.stringify(Object.fromEntries(new FormData(event.currentTarget)))
     });
     $('create-dialog').close();
-    mensagem('notice', 'Chamado #' + chamado.id + ' aberto. O primeiro evento já está no histórico.');
+    mensagem('notice', 'Chamado #' + chamado.id + ' aberto com prioridade ' + rotuloPrioridade(chamado.prioridade) +
+      '. O primeiro evento já está no histórico.');
     await atualizar();
     await abrirDetalhes(chamado.id);
   } catch (error) {

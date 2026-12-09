@@ -118,3 +118,51 @@ Não declare testes como realizados se não tiver executado esses testes. Se nã
 ## Resultado esperado
 
 Entregar uma interface visualmente mais refinada e responsiva, mantendo a identidade atual e todas as funcionalidades existentes. Não implementar prioridades nesta etapa; isso será uma tarefa separada.
+
+
+# Prompt 02 — Classificação de chamados por prioridade
+
+## Objetivo
+
+Implementar a classificação de chamados por prioridade (BAIXA, MEDIA, ALTA, CRITICA) no Helpdesk, com sugestão automática por palavras-chave na abertura do chamado, exibição na interface web e no terminal, e filtro e ordenação por prioridade.
+
+## Contexto técnico do projeto
+
+- Backend: Node.js com servidor HTTP nativo em `src/server.js`, regras em `src/chamados.js` e comandos do terminal em `src/desk.js`.
+- Banco: PostgreSQL com Prisma. O schema já possuía os modelos Usuario, Categoria, Chamado e HistoricoStatus.
+- Frontend: HTML, CSS e JavaScript puro em `public/index.html`, `public/app.js` e `public/style.css`.
+- O repositório é compartilhado com um colega, que trabalha em outra parte do projeto. Não alterar o que já existe nem as migrações anteriores.
+
+## Instruções
+
+1. Antes de editar, ler os arquivos atuais: `prisma/schema.prisma`, `src/chamados.js`, `src/server.js`, `src/desk.js`, `public/index.html` e `public/app.js`.
+2. No schema, apenas acrescentar o enum `Prioridade`, o campo `prioridade` em `Chamado` com padrão `MEDIA` (para os chamados já existentes continuarem válidos) e um índice por prioridade e status. Gerar uma migração nova com `npx prisma migrate dev --name adiciona_prioridade`, sem editar migrações anteriores.
+3. Em `src/chamados.js`, criar a função `sugerirPrioridade(titulo, descricao)`, que compara o texto (em minúsculas e sem acentos) com listas de palavras-chave e retorna CRITICA, ALTA, BAIXA ou, na ausência de correspondência, MEDIA. Aceitar uma prioridade informada na abertura do chamado, validá-la e, se não vier, usar a sugestão. Não alterar `resolverChamado`.
+4. Na API, aceitar os filtros `prioridade` e `ordem=prioridade` na listagem, validando os valores, sem alterar as rotas existentes.
+5. No terminal, mostrar a prioridade ao abrir um chamado, aceitar a prioridade como argumento opcional e criar o comando `fila`, que lista os chamados abertos do mais urgente ao menos urgente.
+6. Na interface, adicionar a coluna Prioridade com selo que combine ícone e texto (sem depender apenas da cor), os filtros de prioridade e ordenação, e o campo de prioridade no formulário de abertura com a opção "Sugerir automaticamente". Preservar todos os IDs, formulários e comportamentos já usados pelo JavaScript.
+7. Não adicionar bibliotecas nem dependências.
+
+## Validação antes de concluir
+
+Informar quais arquivos foram alterados e por quê, confirmar que as regras de resolução e a simulação de falha da transação continuam intactas e indicar como testar. Não declarar testes como realizados sem tê-los executado.
+
+## Resultado esperado
+
+Chamados classificados por prioridade, com sugestão automática, visíveis e filtráveis na interface e no terminal, sem quebrar as funcionalidades existentes.
+
+## Registro da implementação e dos testes
+
+Data: 08/12/2026.
+
+A IA gerou o código de acordo com o prompt acima. Arquivos alterados: `prisma/schema.prisma`, `src/chamados.js`, `src/server.js`, `src/desk.js`, `public/index.html`, `public/app.js` e `public/style.css` (bloco de estilos acrescentado no final). Arquivo novo: a migração `prisma/migrations/20261209010441_adiciona_prioridade`. O arquivo `migration_lock.toml` foi restaurado para a versão original antes do commit.
+
+Os testes foram executados por mim (Gabriel) no meu computador, com o PostgreSQL no Docker:
+
+- A migração foi aplicada sem erro e o SQL gerado cria o enum, a coluna com padrão `MEDIA` e o índice.
+- A função `sugerirPrioridade` retornou ALTA para "VPN pede senha em loop", CRITICA para "Servidor fora do ar" e BAIXA para "Dúvida sobre impressora".
+- No terminal, `abrir` informou a prioridade (no meu banco local, o chamado de teste 5001 como CRITICA e o 5002 como BAIXA), e `fila` e `fila CRITICA` listaram os chamados na ordem esperada.
+- Na interface, conferi a coluna Prioridade, a ordenação "Mais urgentes", o filtro por prioridade e a abertura de chamado com sugestão automática, que classificou "Sem acesso ao e-mail" como Alta.
+- Os 5000 chamados do seed ficaram como Média, pelo valor padrão.
+
+Os chamados de teste criados no meu banco local (incluindo o da sugestão automática) são fictícios e serviram apenas para validar a funcionalidade.

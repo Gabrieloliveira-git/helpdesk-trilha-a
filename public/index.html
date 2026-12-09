@@ -39,9 +39,11 @@
           <label class="search"><span aria-hidden="true">⌕</span><input name="termo" id="search" placeholder="Buscar no título ou na descrição..." maxlength="200" aria-label="Buscar no título ou na descrição"></label>
           <label class="sr-only" for="category-filter">Categoria</label><select name="categoria" id="category-filter"><option value="">Todas as categorias</option></select>
           <label class="sr-only" for="status-filter">Situação</label><select name="status" id="status-filter"><option value="">Todas as situações</option><option value="ABERTO">Em aberto</option><option value="RESOLVIDO">Resolvidos</option></select>
+          <label class="sr-only" for="priority-filter">Prioridade</label><select name="prioridade" id="priority-filter"><option value="">Todas as prioridades</option><option value="CRITICA">Crítica</option><option value="ALTA">Alta</option><option value="MEDIA">Média</option><option value="BAIXA">Baixa</option></select>
+          <label class="sr-only" for="order-filter">Ordenar por</label><select name="ordem" id="order-filter"><option value="">Mais recentes</option><option value="prioridade">Mais urgentes</option></select>
           <button class="secondary" type="submit">Buscar</button>
         </form>
-        <div class="table-wrap"><table aria-label="Lista de chamados"><thead><tr><th>CHAMADO</th><th>CATEGORIA</th><th>AUTOR</th><th>SITUAÇÃO</th><th>CRIADO EM</th><th><span class="sr-only">Detalhes</span></th></tr></thead><tbody id="tickets"></tbody></table></div>
+        <div class="table-wrap"><table aria-label="Lista de chamados"><thead><tr><th>CHAMADO</th><th>CATEGORIA</th><th>AUTOR</th><th>SITUAÇÃO</th><th>PRIORIDADE</th><th>CRIADO EM</th><th><span class="sr-only">Detalhes</span></th></tr></thead><tbody id="tickets"></tbody></table></div>
         <div class="empty" id="empty" hidden><span>⌕</span><h3>Nenhum chamado encontrado</h3><p>Tente outro termo ou ajuste os filtros.</p><button class="secondary" id="clear-filters">Limpar filtros</button></div>
         <footer class="pagination"><span id="results" aria-live="polite">Carregando chamados…</span><div><button id="previous" class="page-button" aria-label="Página anterior">←</button><span id="page-number">1 / 1</span><button id="next" class="page-button" aria-label="Próxima página">→</button></div></footer>
       </section>
@@ -55,8 +57,10 @@
     <form id="create-form">
       <label for="title">Título</label><input id="title" name="titulo" placeholder="Ex.: VPN pede senha repetidamente" required maxlength="200">
       <div class="form-grid"><div><label for="author">Autor do chamado</label><select id="author" name="email" required></select></div><div><label for="category">Categoria</label><select id="category" name="categoria" required></select></div></div>
+      <label for="priority">Prioridade</label>
+      <select id="priority" name="prioridade"><option value="">Sugerir automaticamente</option><option value="BAIXA">Baixa</option><option value="MEDIA">Média</option><option value="ALTA">Alta</option><option value="CRITICA">Crítica</option></select>
       <label for="description">Descrição do problema</label><textarea id="description" name="descricao" rows="5" placeholder="O que aconteceu? Quando começou? O que você já tentou?" required maxlength="20000"></textarea>
-      <p class="form-hint">A abertura também será registrada no histórico.</p>
+      <p class="form-hint">Se a prioridade ficar em "Sugerir automaticamente", ela é definida pelas palavras do título e da descrição. A abertura também será registrada no histórico.</p>
       <div class="error-box" id="create-error" role="alert" hidden></div>
       <div class="form-actions"><button type="button" class="secondary" data-close="create-dialog">Cancelar</button><button class="primary" type="submit">Criar chamado</button></div>
     </form>

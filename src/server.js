@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { PrismaClient } = require('@prisma/client');
-const { abrirChamado, resolverChamado, ErroDeAtendimento } = require('./chamados');
+const { abrirChamado, resolverChamado, ErroDeAtendimento, PRIORIDADES } = require('./chamados');
 
 const db = new PrismaClient();
 const port = Number(process.env.PORT || 3000);
@@ -47,6 +47,8 @@ async function listar(url) {
   const termo = (url.searchParams.get('termo') || '').trim();
   const categoria = url.searchParams.get('categoria') || '';
   const status = url.searchParams.get('status') || '';
+  const prioridade = url.searchParams.get('prioridade') || '';
+  const ordem = url.searchParams.get('ordem') || '';
   const pagina = Number(url.searchParams.get('pagina') || 1);
   if (!Number.isSafeInteger(pagina) || pagina < 1 || pagina > 100000 || termo.length > 200) {
     throw new ErroDeAtendimento('Filtro ou página inválidos.');
@@ -54,18 +56,30 @@ async function listar(url) {
   if (status && !['ABERTO', 'RESOLVIDO'].includes(status)) {
     throw new ErroDeAtendimento('Situação inválida.');
   }
+  if (prioridade && !PRIORIDADES.includes(prioridade)) {
+    throw new ErroDeAtendimento('Prioridade inválida.');
+  }
+  if (ordem && ordem !== 'prioridade') {
+    throw new ErroDeAtendimento('Ordenação inválida.');
+  }
   const where = {};
   if (categoria) where.categoria = { nome: categoria };
   if (status) where.status = status;
+  if (prioridade) where.prioridade = prioridade;
   if (termo) {
     const filtro = { contains: termo, mode: 'insensitive' };
     where.OR = [{ titulo: filtro }, { descricao: filtro }];
   }
+  // No PostgreSQL o enum ordena na ordem declarada (BAIXA < MEDIA < ALTA < CRITICA),
+  // então 'desc' coloca os mais urgentes primeiro.
+  const orderBy = ordem === 'prioridade'
+    ? [{ prioridade: 'desc' }, { id: 'desc' }]
+    : { id: 'desc' };
   const [total, chamados] = await db.$transaction([
     db.chamado.count({ where }),
     db.chamado.findMany({
       where, include: { autor: true, categoria: true },
-      orderBy: { id: 'desc' }, skip: (pagina - 1) * 12, take: 12
+      orderBy, skip: (pagina - 1) * 12, take: 12
     })
   ]);
   return { total, pagina, paginas: Math.max(1, Math.ceil(total / 12)), chamados };
